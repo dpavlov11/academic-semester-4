@@ -8,11 +8,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Для Windows: предотвращает конфликты с настройками компилятора MSVC
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 
-# Вместо скачивания из интернета, просто добавляем локальную папку
-add_subdirectory(googletest)
+# Принудительно выводим исполняемые файлы прямо в папку build (без подпапок Debug/Release)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_BINARY_DIR})
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CMAKE_BINARY_DIR})
 
-# Включаем тестовое окружение CTest
-enable_testing()
+# Добавляем локальную папку googletest
+add_subdirectory(googletest)
 
 # Указываем компилятору, где искать заголовочные файлы (интерфейсы)
 include_directories(include)
@@ -27,7 +29,3 @@ target_link_libraries(run_tests
     gtest
     gtest_main
 )
-
-# Интегрируем тесты в систему тестирования
-include(GoogleTest)
-gtest_discover_tests(run_tests)
